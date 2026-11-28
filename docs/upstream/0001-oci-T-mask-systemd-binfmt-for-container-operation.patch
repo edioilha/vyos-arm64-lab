@@ -1,0 +1,39 @@
+From efb329c75fc50d7e66bccc95da4adc06821e9537 Mon Sep 17 00:00:00 2001
+From: Edio Ilha <8040303+edioilha@users.noreply.github.com>
+Date: Sat, 28 Nov 2026 15:37:45 -0300
+Subject: [PATCH] oci: T####: mask systemd-binfmt for container operation
+
+systemd-binfmt flushes all binfmt_misc entries on start. Inside a
+privileged container these are the host kernel's registrations, so
+starting a VyOS container removes the foreign-architecture handlers
+(QEMU user-mode, Rosetta on Docker Desktop) used by every other
+container on the same host, which then fail with "exec format error".
+
+Mask the unit alongside getty, auditd and atopacct.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ scripts/iso-to-oci | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/scripts/iso-to-oci b/scripts/iso-to-oci
+index bf5016aa..15eb3e17 100755
+--- a/scripts/iso-to-oci
++++ b/scripts/iso-to-oci
+@@ -127,8 +127,11 @@ printf 'Welcome to VyOS - \\n \\l\n\n' > "${UNSQUASHFS}/etc/issue"
+ # atopacctd(8) enables BSD process accounting via acct(2) which is global to
+ # the kernel and not namespaced - the first container to start it wins, every
+ # other one fails and turns "systemctl is-system-running" into "degraded",
+-# which is exactly what the containerlab healthcheck looks at
+-for unit in getty.target auditd.service atopacct.service; do
++# which is exactly what the containerlab healthcheck looks at.
++# systemd-binfmt(8) flushes all binfmt_misc entries on start - in a privileged
++# container those are the host's, so foreign-architecture handlers (QEMU,
++# Rosetta) of every other container on the host are removed
++for unit in getty.target auditd.service atopacct.service systemd-binfmt.service; do
+     ln -sf /dev/null "${UNSQUASHFS}/etc/systemd/system/${unit}"
+ done
+ 
+-- 
+2.54.0 (Apple Git-157)
+
