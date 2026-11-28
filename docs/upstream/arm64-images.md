@@ -39,11 +39,17 @@ Contexto levantado em 28/11/2026:
 > * arm64 hosts are now common for labs and development: Apple silicon
 >   Macs, Ampere/Graviton cloud instances, Raspberry Pi 5 class hardware.
 > * On Apple silicon, the amd64 image can only run under emulation
->   (Rosetta or QEMU user-mode). In our tests, the amd64 OCI image under
->   Rosetta deadlocks during the boot-time commit (vyshim ↔ vyos-configd),
->   and under QEMU user-mode systemd loses its D-Bus connection - so there
->   is currently no working way to run VyOS in a container on these hosts
->   without building it yourself.
+>   (Rosetta or QEMU user-mode). In our tests with the 2026.11.26 rolling
+>   OCI image, neither works:
+>   * under Rosetta, the boot-time config load hangs indefinitely in
+>     `system_host-name.py`: vyshim waits for a reply, while vyos-configd
+>     only ever logs the initial `{"type": "init"}` message;
+>   * under QEMU user-mode, `systemctl` loses its connection to systemd
+>     after a few minutes (`Transport endpoint is not connected`) and
+>     vyos-router fails, so the boot configuration is never applied.
+>
+>   There is currently no working way to run VyOS in a container on these
+>   hosts without building it yourself.
 > * The arm64 build path already works upstream with no changes: the
 >   arm64 package repository is published, `data/architectures/arm64.toml`
 >   exists, `iso-to-oci` supports arm64 (T9265) and smoketests run on
