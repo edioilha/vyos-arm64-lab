@@ -24,7 +24,7 @@ docker run --rm --privileged -v "${VOLUME}":/work -w /work/src "${IMAGE}" \
 
 TARBALL="$(docker run --rm -v "${VOLUME}":/work alpine:3 sh -c 'cd /work/src && ls -t vyos-*-oci-arm64.tar.xz | head -n1')"
 VERSION="${TARBALL#vyos-}"; VERSION="${VERSION%-oci-arm64.tar.xz}"
-TAG="$(printf '%s' "${VERSION}" | tr '+' '_')"   # '+' não é permitido em tag Docker
+TAG="$(printf '%s' "${VERSION}" | tr '+' '_')"   # '+' (versões antigas) não é permitido em tag Docker
 echo "I: tarball ${TARBALL} (versão ${VERSION})"
 
 # 2. Importa como imagem base

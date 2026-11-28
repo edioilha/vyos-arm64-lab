@@ -15,7 +15,9 @@ OUT="${ROOT}/out"
 BUILD_BY="${BUILD_BY:-vyos-arm64-lab}"
 # O .git não é copiado para o volume; a versão carrega o commit do upstream
 UPSTREAM_SHA="$(git -C "${ROOT}/upstream" rev-parse --short=8 HEAD)"
-VERSION="${VERSION:-$(date -u +%Y.%m.%d-%H%M)-rolling+${UPSTREAM_SHA}}"
+# Sem '+': é aceito pelo build-vyos-image, mas não pode ir para tag Docker e o
+# check-oci-container (make test-oci) deriva a tag da versão
+VERSION="${VERSION:-$(date -u +%Y.%m.%d-%H%M)-rolling-${UPSTREAM_SHA}}"
 
 mkdir -p "${OUT}"
 docker volume create "${VOLUME}" >/dev/null
