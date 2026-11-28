@@ -1,0 +1,5 @@
+out/
+logs/
+*.iso
+*.tar.xz
+.DS_Store
