@@ -13,6 +13,9 @@ IMAGE="${BUILD_IMAGE:-vyos-build:rolling-arm64}"
 VOLUME="${BUILD_VOLUME:-vyos-arm64-work}"
 OUT="${ROOT}/out"
 BUILD_BY="${BUILD_BY:-vyos-arm64-lab}"
+# O .git não é copiado para o volume; a versão carrega o commit do upstream
+UPSTREAM_SHA="$(git -C "${ROOT}/upstream" rev-parse --short=8 HEAD)"
+VERSION="${VERSION:-$(date -u +%Y.%m.%d-%H%M)-rolling+${UPSTREAM_SHA}}"
 
 mkdir -p "${OUT}"
 docker volume create "${VOLUME}" >/dev/null
@@ -25,7 +28,10 @@ docker run --rm --privileged \
   --sysctl net.ipv6.conf.lo.disable_ipv6=0 \
   -v "${VOLUME}":/work -w /work/src \
   "${IMAGE}" \
-  sudo ./build-vyos-image --architecture arm64 --build-by "${BUILD_BY}" ${DRY_RUN:+--dry-run} "${FLAVOR}"
+  sudo ./build-vyos-image --architecture arm64 --build-by "${BUILD_BY}" \
+  --version "${VERSION}" ${DRY_RUN:+--dry-run} "${FLAVOR}"
+
+[ -n "${DRY_RUN:-}" ] && { echo "I: dry-run ok (versão ${VERSION})"; exit 0; }
 
 # Copia o(s) artefato(s) para out/
 docker run --rm -v "${VOLUME}":/work -v "${OUT}":/out alpine:3 \
