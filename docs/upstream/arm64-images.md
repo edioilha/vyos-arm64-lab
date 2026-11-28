@@ -48,9 +48,10 @@ Contexto levantado em 28/11/2026:
 >   arm64 package repository is published, `data/architectures/arm64.toml`
 >   exists, `iso-to-oci` supports arm64 (T9265) and smoketests run on
 >   arm64 (T9014).
-> * Several community projects rebuild arm64 images on a schedule, which
->   shows demand - but users have to trust third-party binaries, and
->   those cannot carry VyOS branding under LICENSE.artwork.
+> * At least four community projects currently publish arm64 rolling
+>   builds (some weekly), which suggests there is interest. Users of those
+>   builds have to rely on third-party binaries, and under LICENSE.artwork
+>   redistributed self-built images are expected to be rebranded.
 >
 > **Evidence**
 >
@@ -70,5 +71,3 @@ Contexto levantado em 28/11/2026:
 > Add an arm64 job to the nightly build that publishes
 > `vyos-<version>-generic-arm64.iso` (+ minisig, SBOM) and optionally
 > `vyos-<version>-oci-arm64.tar.xz` to the same release.
->
-> I'm happy to help test the arm64 artifacts and report issues.
