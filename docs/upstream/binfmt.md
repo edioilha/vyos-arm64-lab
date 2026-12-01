@@ -178,9 +178,4 @@ Patch: branch local `oci-mask-systemd-binfmt` em `upstream/` e arquivo
 1. Abrir a tarefa no vyos.dev e trocar `T####` pelo número real
    (título do commit, corpo do PR, link da tarefa).
 2. Assinar o CLA (o PR passa pela checagem `cla-check`).
-3. ~~Decidir sobre `Co-Authored-By: Claude`~~ — **decidido (28/11/2026):
-   manter**, por transparência. O VyOS não tem regra contra (CONTRIBUTING.md),
-   mantém `AGENTS.md`/`copilot-instructions.md` e já aceitou commits com
-   `Co-authored-by: Copilot` e `Co-authored-by: Claude Sonnet 5` em 2026.
-   Rever apenas se o projeto publicar uma política diferente até o envio.
-4. Rebasear a branch sobre o `rolling` mais recente e repetir o teste 3.
+3. Rebasear a branch sobre o `rolling` mais recente e repetir o teste 3.
