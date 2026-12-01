@@ -1,4 +1,4 @@
-# vyos-arm64-lab (nome provisório)
+# vyos-arm64-lab
 
 Experimento local: compilar imagens ARM64 a partir do
 [vyos-build](https://github.com/vyos/vyos-build) para rodar nativamente em
